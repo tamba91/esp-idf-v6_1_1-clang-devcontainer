@@ -1,4 +1,4 @@
-FROM ghcr.io/tamba91/esp-idf-v6_1-devcontainer:latest
+FROM ghcr.io/tamba91/esp-idf-v6_1_1-devcontainer:latest
 
 WORKDIR /home/esp32/esp/esp-idf
 
