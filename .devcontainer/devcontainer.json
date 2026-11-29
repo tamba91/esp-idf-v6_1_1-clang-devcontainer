@@ -1,16 +1,15 @@
 {
   "name": "esp-idf-v6_1-clang-devcontainer",
   
-  "image": "ghcr.io/tamba91/esp-idf-v6_1-clang-devcontainer:latest",
+  "image": "ghcr.io/tamba91/esp-idf-v6_1_1-clang-devcontainer:latest",
   
   // "build": {
   //   "dockerfile": "Containerfile",
   //   "context": "."
   // },
-  
-  "remoteUser": "esp32",
   "containerUser": "esp32",
-  "updateRemoteUserUID": true,
+  "remoteUser": "esp32",
+  "updateRemoteUserUID": false,
   "containerEnv": {
     "IDF_PATH": "/home/esp32/esp/esp-idf/",
     "IDF_TOOLS_PATH": "/home/esp32/.espressif",
@@ -20,12 +19,11 @@
   "runArgs": [
     "--name=devcontainer-${localWorkspaceFolderBasename}",
     "--hostname=${localWorkspaceFolderBasename}",
-    "--userns=keep-id",
+    "--userns=keep-id:uid=1000,gid=1000",
     "--device=/dev/ttyACM0",
     "--volume=/dev/bus/usb:/dev/bus/usb:rw",
     "--annotation=run.oci.keep_original_groups=1"
   ],
-  "postCreateCommand": "idf.py clang-check",
   "customizations": {
     "vscode": {
       "extensions": [
