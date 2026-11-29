@@ -1,4 +1,4 @@
-name: esp-idf-v6_1-clang-devcontainer
+name: esp-idf-clang-build
 
 on:
   push:
