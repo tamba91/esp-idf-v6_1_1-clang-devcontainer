@@ -2,4 +2,4 @@ FROM ghcr.io/tamba91/esp-idf-v6_1_1-devcontainer:latest
 
 WORKDIR /home/esp32/esp/esp-idf
 
-RUN python3 tools/idf_tools.py install esp-clang
+RUN python3 tools/idf_tools.py install esp-clang && rm -rf /home/esp32/.espressif/dist/*
